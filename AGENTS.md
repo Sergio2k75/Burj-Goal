@@ -27,19 +27,19 @@ Three lenses, applied in order: Taleb decides *whether and how much* risk is acc
 - **D-07** Fail loudly in development, degrade gracefully in production; never swallow an error without a comment saying why.
 - **D-08** Keep the persisted contract additive: new fields optional, old records still load, migrate before removing.
 - **D-09** Use platform primitives (`useSyncExternalStore`, `ResizeObserver`, CSS, `next/font`) before adding a library.
-- **D-10** The diff must be explainable in six months without the PR description.
+- **D-10** The diff must be explainable in six months without the commit message.
 
 ### T — Taleb: cap the downside
 
 - **T-01** Via negativa: prefer deleting code, config, or a step to adding one.
 - **T-02** Ruin list, never "quick": `burj-goal:v1` schema, `mutateTasks` write order, stable `EMPTY_TASKS`, quota/private-mode write failure.
-- **T-03** Never overwrite data you failed to parse: a corrupt payload is an incident, not an empty list. `loadTasks` currently returns `[]` here — see `TODO.md`.
+- **T-03** Never overwrite data you failed to parse: a corrupt payload or a rejected record is an incident, not an empty list. `loadTasks` currently drops both silently — see `TODO.md`.
 - **T-04** Reversible first: revert or redeploy before diagnosing; branch or worktree before experimenting; never force-push or rewrite history.
 - **T-05** Barbell: 90% boring stack, one timeboxed experiment per change; drop it unless clearly better.
 - **T-06** Skin in the game: run it yourself, paste the real output, mark guesses `[inferred]`, never invent paths, APIs, or test names.
 - **T-07** AI-slop filter: cut generic advice, restatement, unrequested improvements, filler.
 - **T-08** Burden of proof on the new: a dependency or feature must beat the status quo; prefer maintained, long-lived options.
-- **T-09** Before merge, name the failure mode, blast radius, and recovery path — or say "none".
+- **T-09** Before committing, name the failure mode, blast radius, and recovery path — or say "none".
 - **T-10** No runtime network egress, no analytics; the loaded app works offline and goals never leave the browser. There is no service worker: offline means no runtime egress after load, not offline-first loading. Build-time network is the known exception (font, `TODO.md`).
 - **T-11** Fix ordering or make the write idempotent; never paper over a race with a sleep, retry, or reload.
 
