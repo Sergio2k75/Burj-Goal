@@ -103,3 +103,4 @@ vercel
 
 - Each browser and device has its own tower. Clearing site data resets goals.
 - Tasks never leave your machine; Vercel only hosts the static app shell.
+- Once the page has loaded, the app needs no internet: adding, completing, and deleting goals works offline. A cold load or refresh still comes from the network — there is no service worker or offline cache yet.
