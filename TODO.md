@@ -20,6 +20,11 @@
     ```
   - Goal: self-host the font with `next/font/local` or configure the required proxy variables so the tests can run without external network access.
 
+- [ ] Preserve goals that `loadTasks` drops
+  - Problem: `loadTasks` (`lib/storage.ts`) returns `[]` when the payload fails to parse or is not an array, and silently drops individual records that fail `isTask`. Either way the next `mutateTasks` write persists only what survived, so one bad payload or one outdated record can erase floors.
+  - Goal: before returning, copy the raw payload to a backup key (for example `burj-goal:v1:corrupt`) whenever parsing fails **or** any record is filtered out; surface a recoverable notice; cover both cases with seeded e2e specs.
+  - Policy: T-03, T-02, D-08.
+
 - [ ] Deploy to Vercel via CI/CD
   - First step: deploy manually to understand the process.
   - Next: automate the deployment workflow and validate the CI/CD flow.
